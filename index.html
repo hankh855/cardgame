@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카드 뒤집기 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 게임 헤더 -->
+        <header class="game-header">
+            <h1>🎴 카드 뒤집기 게임</h1>
+            <div class="game-info">
+                <div class="score-board">
+                    <div class="info-item">
+                        <span class="label">시간:</span>
+                        <span id="timer">00:00</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">이동:</span>
+                        <span id="moves">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">점수:</span>
+                        <span id="score">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 게임 컨트롤 -->
+        <div class="game-controls">
+            <button id="start-btn" class="btn btn-primary">게임 시작</button>
+            <button id="reset-btn" class="btn btn-secondary">다시 시작</button>
+            <select id="difficulty-select" class="btn btn-select">
+                <option value="easy">쉬움 (2x2)</option>
+                <option value="medium" selected>보통 (3x3)</option>
+                <option value="hard">어려움 (4x4)</option>
+            </select>
+            <select id="theme-select" class="btn btn-select">
+                <option value="emoji" selected>이모지</option>
+                <option value="number">숫자</option>
+                <option value="symbol">기호</option>
+            </select>
+            <button id="leaderboard-btn" class="btn btn-info">리더보드</button>
+            <button id="stats-btn" class="btn btn-info">통계</button>
+        </div>
+
+        <!-- 게임 보드 -->
+        <div class="game-board" id="game-board">
+            <!-- 카드들이 여기에 동적으로 생성됩니다 -->
+        </div>
+
+        <!-- 게임 완료 모달 -->
+        <div id="game-complete-modal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 게임 완료!</h2>
+                <div class="final-stats">
+                    <p>완료 시간: <span id="final-time"></span></p>
+                    <p>총 이동: <span id="final-moves"></span></p>
+                    <p>최종 점수: <span id="final-score"></span></p>
+                </div>
+                <div class="modal-buttons">
+                    <button id="play-again-btn" class="btn btn-primary">다시 플레이</button>
+                    <button id="save-score-btn" class="btn btn-success">점수 저장</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 리더보드 모달 -->
+        <div id="leaderboard-modal" class="modal">
+            <div class="modal-content">
+                <h2>🏆 리더보드</h2>
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" data-difficulty="easy">쉬움</button>
+                    <button class="tab-btn" data-difficulty="medium">보통</button>
+                    <button class="tab-btn" data-difficulty="hard">어려움</button>
+                </div>
+                <div id="leaderboard-content" class="leaderboard-list">
+                    <!-- 리더보드 데이터가 여기에 표시됩니다 -->
+                </div>
+                <button id="close-leaderboard-btn" class="btn btn-secondary">닫기</button>
+            </div>
+        </div>
+
+        <!-- 통계 모달 -->
+        <div id="stats-modal" class="modal">
+            <div class="modal-content">
+                <h2>📊 게임 통계</h2>
+                <div class="stats-content">
+                    <div class="stats-section">
+                        <h3>전체 통계</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">총 게임 수</div>
+                                <div class="stat-value" id="total-games">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">최고 점수</div>
+                                <div class="stat-value" id="best-score">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">평균 점수</div>
+                                <div class="stat-value" id="avg-score">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">최단 시간</div>
+                                <div class="stat-value" id="best-time">00:00</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stats-section">
+                        <h3>난이도별 통계</h3>
+                        <div id="difficulty-stats" class="difficulty-stats">
+                            <!-- 난이도별 통계가 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+                </div>
+                <button id="close-stats-btn" class="btn btn-secondary">닫기</button>
+            </div>
+        </div>
+
+        <!-- 로딩 스피너 -->
+        <div id="loading-spinner" class="loading-spinner">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Supabase 클라이언트 -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
