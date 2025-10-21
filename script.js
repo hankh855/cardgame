@@ -1,6 +1,6 @@
-// Supabase 설정
-const SUPABASE_URL = 'https://eqrcxduppglellssgwmq.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxcmN4ZHVwcGdsZWxsc3Nnd21xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA5NTYxNjcsImV4cCI6MjA3NjUzMjE2N30.DkGr0TVmorwQpooHwR7dqi3v_g7X1sRw4wgH51ubZWM';
+// Supabase 설정 - 환경 변수에서 가져오기
+const SUPABASE_URL = import.meta.env?.VITE_SUPABASE_URL || window.SUPABASE_URL || 'https://eqrcxduppglellssgwmq.supabase.co';
+const SUPABASE_ANON_KEY = import.meta.env?.VITE_SUPABASE_ANON_KEY || window.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxcmN4ZHVwcGdsZWxsc3Nnd21xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA5NTYxNjcsImV4cCI6MjA3NjUzMjE2N30.DkGr0TVmorwQpooHwR7dqi3v_g7X1sRw4wgH51ubZWM';
 
 // Supabase 클라이언트 초기화
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);

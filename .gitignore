@@ -11,6 +11,10 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
+# Supabase 설정 파일 (보안)
+config.js
+config.prod.js
+
 # IDE
 .vscode/
 .idea/
